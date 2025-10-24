@@ -1,0 +1,331 @@
+%% \CheckSum{1648}
+%% \CharacterTable
+%%  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
+%%   Lower-case    \a\b\c\d\e\f\g\h\i\j\k\l\m\n\o\p\q\r\s\t\u\v\w\x\y\z
+%%   Digits        \0\1\2\3\4\5\6\7\8\9
+%%   Exclamation   \!     Double quote  \"     Hash (number) \#
+%%   Dollar        \$     Percent       \%     Ampersand     \&
+%%   Acute accent  \'     Left paren    \(     Right paren   \)
+%%   Asterisk      \*     Plus          \+     Comma         \,
+%%   Minus         \-     Point         \.     Solidus       \/
+%%   Colon         \:     Semicolon     \;     Less than     \<
+%%   Equals        \=     Greater than  \>     Question mark \?
+%%   Commercial at \@     Left bracket  \[     Backslash     \\
+%%   Right bracket \]     Circumflex    \^     Underscore    \_
+%%   Grave accent  \`     Left brace    \{     Vertical bar  \|
+%%   Right brace   \}     Tilde         \~}
+%%
+\documentclass[msc]{coppe}
+
+\usepackage{booktabs}     % Tabelas mais bonitas
+\usepackage{tabularx}    % Para criar tabelas ajustáveis à largura da página
+\usepackage{graphicx}   % Para usar o comando \resizebox
+\usepackage{caption}     % Para customização de legendas
+\usepackage{rotating}     % Rotacionar tabelas e figuras
+\usepackage{longtable}    % Tabelas longas
+\usepackage[most]{tcolorbox} % Caixas de texto
+\usepackage{graphicx}     % Pacote para incluir imagens
+\usepackage{amsmath,amssymb} % Símbolos matemáticos
+\usepackage{hyperref}     % Links clicáveis e referências
+\usepackage[utf8]{inputenc} % Codificação UTF-8 para caracteres especiais
+\usepackage[T1]{fontenc}  % Codificação da fonte
+%\usepackage[english, brazil]{babel} % Português do Brasil
+\usepackage{float}
+
+\usepackage{url} % Para o comando \url
+
+\makelosymbols         % Lista de símbolos, se houver
+\makeloabbreviations    % Lista de abreviações, se houver
+
+\begin{document}
+  \title{Análise da Demanda Energética no Setor Comercial Brasileiro}
+  \foreigntitle{Thesis Title}
+  \author{Cláudio}{Fernandes de Gusmão Bordalo da Costa}
+  \advisor{Prof.}{Amaro}{Olimpio Pereira Junior}{D.Sc.}
+  \advisor{Prof.}{Camila}{Ludovique Callegari}{D.Sc.}
+
+  \examiner{Prof.}{Nome do Primeiro Examinador Sobrenome}{D.Sc.}
+  \examiner{Prof.}{Nome do Segundo Examinador Sobrenome}{Ph.D.}
+  \examiner{Prof.}{Nome do Terceiro Examinador Sobrenome}{D.Sc.}
+  \department{PPE}
+  \date{01}{2024}
+
+  \keyword{Primeira palavra-chave}
+  \keyword{Segunda palavra-chave}
+  \keyword{Terceira palavra-chave}
+
+  \maketitle
+
+  \frontmatter
+  \dedication{A alguém cujo valor é digno desta dedicatória.}
+
+  \chapter*{Agradecimentos}
+
+  Gostaria de agradecer a todos.
+
+  \begin{abstract}
+
+  Apresenta-se, nesta tese, ...
+
+  \end{abstract}
+
+  \begin{foreignabstract}
+
+  In this work, we present ...
+
+  \end{foreignabstract}
+
+  \tableofcontents
+  \listoffigures
+  \listoftables
+  \printlosymbols
+  \printloabbreviations
+
+  \mainmatter
+  \chapter{Introdução}
+
+O setor comercial desempenha um papel crucial na economia brasileira, contribuindo significativamente para o Produto Interno Bruto (PIB) e gerando milhões de empregos. No entanto, esse crescimento econômico vem acompanhado de um aumento na demanda por energia. \cite{IBGE2022, EPE2024} 
+
+Nos últimos anos, o Brasil tem enfrentado desafios relacionados à segurança energética, com flutuações nos preços da energia e a necessidade de diversificação das fontes energéticas. Nesse contexto, a análise da demanda energética no setor comercial torna-se uma ferramenta vital para identificar oportunidades de eficiência energética e promover a transição para uma matriz energética mais limpa e sustentável. \cite{mudancas_climaticas}
+
+A necessidade de analisar a demanda energética do setor comercial se
+justifica por diversos fatores. Primeiramente, a ineficiência no uso da
+energia pode resultar em custos operacionais elevados, afetando a
+competitividade das empresas. Além disso, a
+crescente preocupação com as questões ambientais e as mudanças
+climáticas exigem uma redução nas emissões de gases de efeito estufa,
+sendo o setor comercial um dos principais responsáveis por essas
+emissões. \cite{geraldi, ipcc}
+
+Embora existam diversas iniciativas voltadas para a eficiência
+energética, muitas empresas ainda carecem de informações precisas sobre
+seu consumo energético e sobre como otimizar esse uso. A falta de dados detalhados sobre o consumo por tipo de
+equipamento e as variáveis que influenciam a demanda energética impede
+que os gestores tomem decisões informadas. Portanto, é fundamental
+desenvolver uma metodologia que possibilite uma estimativa precisa da
+demanda energética e a identificação de oportunidades de melhoria. \cite{eficiencia_comercial}
+
+Compreender o futuro da eletricidade, tanto do lado da oferta quanto da
+demanda, pode ser amplamente favorecido pela construção de projeções de
+longo prazo, cenários, que frequentemente fornecem informações
+relevantes. Neste intuito, considera-se um período do ano de 2025 até o
+ano de 2050 para a criação de cenários de demanda elétrica do setor
+comercial brasileiro, mais especificamente o segmento de alojamentos que
+será trabalhado nesta dissertação.
+
+A \autoref{fig:graf_ben} evidencia que o setor comercial ocupa a terceira posição em termos de demanda por energia elétrica, sendo de 616.422.205 GWh total e 104.009.442 GWh do setor comercial, sendo superado apenas pelos setores industrial e residencial, de acordo com o Balanço Energético Nacional. Este fato reforça a relevância
+de uma análise aprofundada deste segmento, visto que, embora o setor
+comercial tenha uma participação expressiva no consumo energético, ele
+ainda é relativamente subexplorado na literatura acadêmica,
+diferentemente dos setores industrial e residencial, que contam com um
+volume maior de estudos e pesquisas consolidadas. \cite{BEN2024}
+
+
+\begin{figure}[ht]
+\centering % Centraliza a figura
+\includegraphics[width=4.64648in,height=2.38575in]{graf_ben.png} % Inclui a imagem com metade da largura do texto
+\caption{Participação setorial no consumo de eletricidade. \cite{BEN2024}} % Legenda da figura
+\label{fig:graf_ben} % Etiqueta para referência cruzada
+\end{figure}
+
+Assim como o setor de serviços possui uma participação expressiva na economia brasileira, cerca de 58,9\% do total brasileiro em 2023, \autoref{tab:pib}. Um setor com uma grande participação no PIB reflete uma forte atividade econômica, seja na geração de empregos, no volume de produção ou no consumo de recursos. Dessa forma, a análise da demanda energética desse setor é de grande relevância, visto que setores economicamente significativos tendem a ser também grandes consumidores de energia, logo, o planejamento energético focado em setores chave é essencial para garantir que as futuras políticas energéticas sejam bem direcionadas. \cite{IBGE2024, PIR}
+
+\begin{table}[H]
+    \centering
+    \caption{PIB do setor de Serviços. \cite{IBGE2024}}
+    \label{tab:pib}
+    \resizebox{\textwidth}{!}{%
+        \begin{tabular}{>{\raggedright\arraybackslash}p{0.3\textwidth} 
+                        >{\raggedright\arraybackslash}p{0.35\textwidth} 
+                        >{\raggedright\arraybackslash}p{0.35\textwidth}}
+            \toprule
+            \multicolumn{3}{c}{\textbf{PIB (1.000.000 R\$)}} \\ % Título centralizado
+            \midrule
+            \textbf{Período} & \textbf{Serviços} & \textbf{Total} \\
+            \midrule
+            2023.I  & 1.481.526   & \textbf{2.582.706} \\
+            2023.II & 1.575.031   & \textbf{2.701.105} \\
+            2023.III& 1.611.625   & \textbf{2.740.961} \\
+            2023.IV & 1.723.916   & \textbf{2.831.340} \\
+            2023    & 6.392.099   & \textbf{10.856.112} \\
+            2024.I  & 1.586.933   & \textbf{2.713.917} \\
+            2024.II & 1.680.517   & \textbf{2.887.650} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+Nesta dissertação, a análise da demanda energética será realizada utilizando dados fornecidos pelo Projeto META, que visa oferecer informações abrangentes sobre os hábitos de consumo energético no Brasil. A base de dados oriunda desse projeto será utilizada para estimar o consumo energético atual e projetar possíveis cenários futuros, com foco na melhoria da eficiência energética. Para tanto, a abordagem metodológica adotada se baseará no modelo bottom-up, conforme descrito no livro Planejamento Integrado de Recursos Energéticos (PIR), que permite uma análise detalhada do consumo de energia a partir dos equipamentos utilizados nos estabelecimentos comerciais. \cite{meta, PIR}
+
+A escolha da metodologia bottom-up se justifica por sua capacidade de gerar estimativas do consumo energético a partir de dados específicos sobre os equipamentos utilizados no setor comercial, como suas potências (Watts) e tempos de uso (horas). Esse nível de detalhamento possibilita a identificação de medidas que podem ser adotadas para melhorar a eficiência energética, além de permitir avaliar como políticas e inovações tecnológicas podem influenciar a demanda de energia ao longo do tempo. Além disso, essa abordagem está alinhada aos objetivos do Projeto META, que busca promover um crescimento sustentável através do uso mais eficiente da energia. \cite{PIR}
+
+
+\chapter{METODOLOGIA}
+
+Esta dissertação possui natureza quantitativa e visa a análise da demanda energética no setor comercial brasileiro e a projeção de cenários de abastecimento energético para o horizonte de 2025 a 2050. A abordagem quantitativa será utilizada para mensurar o consumo de energia elétrica no setor comercial, permitindo identificar padrões e projetar cenários futuros com base em dados históricos e técnicas de simulação. (\cite{unifap})
+
+Em situações nas quais os dados são escassos ou incompletos, como frequentemente ocorre em estudos de consumo energético, modelos de regressão linear permitem estimar valores ausentes com base em informações disponíveis de outras variáveis relacionadas, como descrito na \autoref{eq:reglin} (\cite{PIR}).
+
+\begin{equation}
+    y_i = \beta_0 + \varepsilon_i + \sum_{j=1}^{k} \beta_j x_{ij}
+    \label{eq:reglin} % Rótulo para referência cruzada
+\end{equation}
+
+Onde:
+\begin{itemize}
+    \item \( y_i \) – Variável dependente analisada;
+    \item \( \beta_0 \) – Intercepto do eixo \( y \);
+    \item \( \varepsilon_i \) – Erro ou desvio;
+    \item \( \beta_j \) – Coeficientes angulares;
+    \item \( x_ij \) – Variáveis independentes.
+\end{itemize}
+
+A ideia principal por trás da regressão linear é encontrar uma linha reta que melhor represente a relação entre as variáveis, por exemplo, pode ser usada para estimar o consumo de energia de um edifício comercial com base no número de andares ou na capacidade dos elevadores em situações nas quais os dados não estão completos como em edifícios comerciais que possuem elevadores, mas não apresentam dados de consumo específico. 
+
+Quando os dados são insuficientemente representativos, contêm erros ou são imprecisos, os resultados podem ser distorcidos, levando a estimativas equivocadas. Além disso, os modelos de regressão dependem de premissas sobre as relações entre as variáveis, e qualquer erro nas suposições pode comprometer a validade dos resultados. Embora permitam projeções com base em tendências históricas, essas metodologias podem não capturar adequadamente mudanças no comportamento dos agentes econômicos.
+
+Com o intuito de estabelecer cenários de demanda futura, buscou-se, na literatura, metodologias de previsão do consumo energética do setor. Uma seria o Bass Difussion Model, uma metodologia utilizada para prever a adoção e difusão de novos produtos ou tecnologias ao longo do tempo. Desenvolvido por Frank Bass em 1969, o modelo é especialmente útil em contextos em que se deseja analisar como uma inovação se espalha em uma população ou mercado (\cite{abud}). Este modelo considera dois tipos de “novos adotantes”: Os primeiros seriam aqueles que adotariam a inovação imediatamente, pelo seu interesse particular em experimentar o quanto antes, chamados de inovadores; e os últimos aqueles que foram influenciados pelos inovadores a adotarem a inovação, ou por pressão social, chamados de imitadores. Assim como no método de linearização, este é um modelo mais “simplório” por considerar poucas premissas, como mostrado na \autoref{eq:eq}{}, mas isso limita o horizonte de efeitos reais, além disso, modelos de previsão possuem a limitação de não preverem políticas públicas, questões econômicas ou mesmo novas inovações tecnológicas que adentrariam o mercado, concorrendo com a considerada na análise (\cite{konzen}). No contexto desta dissertação, o modelo pode ser aplicado para estimar a adoção de tecnologias energéticas mais eficientes em cenários futuros.
+
+\begin{equation}
+    f(t)=p(1-F(t))+q(1-F(t))F(t)
+    \label{eq:eq}
+\end{equation}
+
+Onde:
+\begin{itemize}
+    \item f – Parte do mercado que adotou a inovação no tempo “t”;
+    \item F – Parte do mercado que não adotou a inovação no tempo “t”;
+    \item p – Coeficiente de inovação;
+    \item q – Coeficiente de imitação.
+\end{itemize}
+
+Partindo desta metodologia, faz-se um modelo econométrico que relaciona a demanda elétrica do setor com o produto interno bruto (PIB), no qual se considera as tendências de crescimento econômico do país para estimar o crescimento energético.
+
+A sazonalidade remete a flutuações que seguem um padrão regular ao longo do tempo. Em um modelo sazonal, essas variações são consideradas componentes que podem ser medidos no comportamento de uma variável, como o consumo de energia que pode ser maior durante o verão devido ao uso intensivo de equipamentos de ar-condicionado, ou o aumento do consumo em regiões turísticas durante períodos festivos (\cite{div}). Os modelos sazonais podem ser aplicados tanto em dados climáticos, para capturar variações de temperatura ou precipitação, quanto em dados econômicos, como variações no consumo de bens e serviços em diferentes épocas do ano. No planejamento energético, os modelos sazonais são fundamentais para identificar como as variações climáticas ou fatores econômicos influenciam o consumo de energia, pois isso permite não apenas uma melhor previsão de demanda, mas também o desenvolvimento de estratégias para lidar com flutuações sazonais, como a necessidade de geração extra de energia em determinadas épocas do ano. Embora as suposições acerca de padrões repetitivos possam restringir a capacidade de capturar eventos imprevistos, além de que os eventos sazonais não são exatamente iguais ano a ano, esses modelos constituem ferramentas eficazes para o planejamento e a otimização do uso de recursos energéticos em cenários previsíveis a curto e médio prazo.
+
+
+\section{Estimativa do Consumo de Energia}
+
+A metodologia adotada nesta dissertação se baseia na análise "bottom-up". Esse procedimento permite uma compreensão detalhada do consumo energético ao nível dos equipamentos individuais presentes nos estabelecimentos comerciais brasileiros (\cite{pinto}). Esta abordagem de concentra no fluxo de energia da economia, e os modelos que a utilizam se baseiam em variáveis técnicas e variáveis econômicas, possibilitando determinar e quantificar o potencial de recursos existentes do lado da demanda. A demanda energética do setor é estabelecida como o somatório das energias consumidas por cada equipamento (E), que são classificados de acordo com seu uso final (i) e estão presentes em cada setor, conforme ilustrado pela \autoref{eq:E}. Esta demanda se constitui do produto entre o nível de serviço de energia (Q), com a intensidade energética (I), conforme a \autoref{eq:Ei}. Sendo que o nível de serviço pode ser decomposto em: número de consumidores (N), a penetração do serviço pelo uso final (P) e a magnitude do uso do serviço pelo uso final (M), de acordo com a \autoref{eq:Q} (\cite{PIR}).
+
+\begin{equation}
+    E = \sum_k^i E_i
+    \label{eq:E}
+\end{equation}
+
+\begin{equation}
+    E_i = Q \times I
+    \label{eq:Ei}
+\end{equation}
+
+\begin{equation}
+    Q = N \times P \times M
+    \label{eq:Q}
+\end{equation}
+
+Para esta pesquisa, os parâmetros considerados serão: tipo de equipamento, quantidade, presença do equipamento, potência e tempo de uso, sendo este último o principal indicador dos hábitos de utilização.
+
+Outra forma de estimar o consumo seria através da abordagem “top-down”, onde se utilizaria do valor da conta mensal do estabelecimento, juntamente com os pesos específicos de consumo de cada equipamento, de forma a determinar a participação do equipamento, em kWh, dessa conta de luz (\cite{rovere}).
+
+Ambas as abordagens anteriores poderiam ser utilizadas de forma mais “facilitada” caso tomasse como referência os resultados já existentes do setor comercial, ou seja, poderia determinar quanto um equipamento consumiria mensalmente através dos hábitos de uso residencial (bottom-up), ou mesmo saber a parcela de cada equipamento perante a conta de luz mensal do estabelecimento (top-down) (\cite{eletrobras}).
+
+A metodologia bottom-up inclui as seguintes etapas:
+\begin{itemize}
+    \item \textbf{Identificação e Classificação dos Equipamentos:} Primeiramente, os equipamentos presentes nos estabelecimentos comerciais serão identificados e classificados por uso final, como condicionamento do ar, iluminação, refrigeração, força motriz, entre outros. 
+    \item \textbf{Coleta de Dados Específicos dos Equipamentos:} Para cada categoria de equipamento, serão coletados dados específicos, como potência (em watts), tempo médio de uso diário (em horas) e quantidade de equipamentos.
+    \item \textbf{Cálculo do Consumo Energético Individual:} Com base nas especificações dos equipamentos, o consumo energético individual será calculado utilizando a fórmula:
+    \begin{equation}
+    Consumo (kWh) = Potência (kW) \times Tempo (h) \times quantidade
+    \label{eq:Consumo}
+\end{equation}
+    \item \textbf{Agregação dos Consumos Individuais:} O consumo energético total de um estabelecimento representativo se obtém somando os consumos médios individuais de todos os equipamentos presentes. Essa agregação permitirá a estimativa do consumo energético total para diferentes segmentos do setor comercial.
+    \item \textbf{Projeção do Consumo Futuro:} Utilizando os dados históricos e os padrões de uso identificados, serão projetadas as demandas energéticas futuras. Essa projeção considerará cenários de manutenção dos hábitos atuais, assim como cenários de adoção de tecnologias mais eficientes e de mudanças nos padrões de uso.
+\end{itemize}
+
+Essa abordagem "bottom-up" oferece uma visão granular do consumo energético, permitindo identificar os principais contribuintes para a demanda energética e possibilitando o desenvolvimento de estratégias específicas para a redução do consumo e a promoção de práticas sustentáveis.
+
+\section{Fonte de dados para estimativa do consumo de energia no setor comercial}
+
+Esta pesquisa utiliza dados obtidos a partir do Projeto de Assistência Técnica dos Setores de Energia e Mineral – Projeto META, uma iniciativa do Ministério de Minas e Energia (MME) apoiada pelo Banco Mundial, com o objetivo de ampliar e consolidar os avanços dos setores energético e mineral do Brasil. O projeto visa fortalecer a capacidade das principais instituições do setor público para melhorar a contribuição dos recursos energéticos ao crescimento econômico sustentável e à competitividade nacional (\cite{meta}).
+
+A escolha desses dados está alinhada à minha motivação de contribuir com os avanços nas pesquisas do setor energético, um campo que desempenha um papel central no desenvolvimento sustentável do Brasil. O uso dessas bases de dados permite colaborar com o esforço nacional de encontrar soluções energéticas mais eficientes e sustentáveis, considerando o impacto da globalização e das mudanças tecnológicas no setor.
+
+\section{Procedimentos para Coleta e Preparação de Dados}
+
+As etapas de preparação dos dados seguem uma ordem de tratamento que se inicia com a importação dos dados. Essa importação é realizada através da utilização do ambiente de desenvolvimento RStudio, utilizando-se de pacotes específicos para diferentes formatos de arquivo. Quando os dados estão armazenados em arquivos no formato de planilha Excel, emprega-se o pacote readxl para realizar a importação. Essa etapa é fundamental, pois permite que os dados sejam carregados corretamente no ambiente de análise, garantindo o acesso às informações que serão utilizadas nas etapas seguintes.
+
+Após a importação, o próximo passo é a limpeza dos dados. Essa etapa é importante pois garante a qualidade e a integridade das informações, uma vez que dados brutos geralmente contêm inconsistências, valores ausentes ou registros que precisam ser transformados para que possam ser analisados de forma eficaz. Para realizar essas operações de manipulação e transformação, recorre-se ao pacote dplyr, que oferece uma série de funções para filtrar, ordenar e agrupar os dados, entre outras operações. Além disso, o pacote tidyr é utilizado para garantir que os dados estejam organizados em um formato apropriado para análise, transformando-os em uma estrutura mais limpa e acessível.
+
+Por fim, ocorre a exploração dos dados, que é uma etapa importante para a compreensão do conjunto de informações disponíveis. Nesse momento, utiliza-se o pacote ggplot2, uma ferramenta de visualização. Por meio dela, é possível criar gráficos que facilitam a identificação de padrões, tendências e até mesmo de possíveis anomalias ou outliers nos dados. A exploração visual permite uma visão preliminar dos dados e auxilia na identificação de aspectos importantes que poderão ser aprofundados nas análises subsequentes.
+
+O questionário utilizado na pesquisa é dividido em blocos, abordando informações como:
+
+\begin{itemize}
+    \item \textbf{Características do estabelecimento:} setor de atividade, porte, idade, número de funcionários, horário de funcionamento, entre outros. 
+    \item \textbf{Energéticos e utilidades:} informações sobre os energéticos utilizados (eletricidade, gás natural, etc.), seus usos finais e o consumo médio mensal.
+    \item \textbf{Sistema elétrico:} informações sobre o tipo de ligação (alta ou baixa tensão), demanda contratada, curva de carga, entre outros.
+    \item \textbf{Equipamentos:} informações sobre a posse, quantidade, potência, tempo de uso e outras características dos equipamentos presentes nos estabelecimentos, incluindo ar-condicionado, iluminação, refrigeração, elevadores, bombas e outros.
+\end{itemize}
+
+\section{Cenários de Abastecimento Energético}
+
+Serão analisados quatro cenários de evolução do consumo elétrico específico:
+\begin{enumerate}
+    \item \textbf{Cenário de Estabilidade:} Mantém os hábitos de consumo e a eficiência energética dos equipamentos constantes ao longo do tempo. Este cenário servirá como referência para comparação com os demais cenários.
+    \item \textbf{Cenário de Melhoria Contínua:} Introduz equipamentos mais eficientes gradativamente ao longo do tempo, considerando a taxa de substituição natural dos equipamentos existentes.
+    \item \textbf{Cenário de Adoção Acelerada:} Considera uma adoção mais rápida de equipamentos mais eficientes, impulsionada por políticas de incentivo ou outras medidas que acelerem a substituição.
+    \item \textbf{Cenário de Inovação Tecnológica:} Introduz tecnologias inovadoras de eficiência energética que ainda não estão amplamente disponíveis no mercado, mas que podem se tornar viáveis no futuro.
+\end{enumerate}
+
+Para cada cenário, realiza-se as análises de viabilidade técnica e econômica, como por exemplo seguindo o indicador econômico PIB, o qual o próprio governo federal aponta o crescimento econômico no ano presente e nos anteriores, assim como estabelece uma estimativa do quanto cada setor irá crescer ao longo dos anos. Partindo disto, pode-se estabelecer uma projeção do crescimento da demanda energética do setor a partir de um modelo linear, \autoref{eq:linear}, ou de um modelo não linear, \autoref{eq:naolinear} (\cite{PIR}).
+
+\begin{equation}
+    A = a + b \times (PIB)
+    \label{eq:linear}
+\end{equation}
+
+\begin{equation}
+    A = a \times (PIB)^b
+    \label{eq:naolinear}
+\end{equation}
+
+A análise econômica precisa levar em conta os custos de investimento em um novo produto, a infraestrutura caso seja necessária adaptação para sua instalação (Ex.: ar-condicionado) e os custos de manutenção, além de considerar as tarifas de energia elétrica e as taxas de desconto, considerando as variáveis da \autoref{tab:variaveis}.
+
+\begin{table}[ht]
+    \centering
+    \caption{Variáveis consideradas em cenários.} Elaboração própria.
+    \label{tab:variaveis}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.7\textwidth}|}
+        \hline
+        \textbf{Variável} & \textbf{Informação} \\
+        \hline
+        Potência & A potência é uma variável que pode ou não mudar ao longo dos anos por questão de eficiência energética, alterando a energia gasta. \\
+        \hline
+        Tempo & O tempo de uso depende das questões de hábitos de uso, a não ser que seja equipamentos de uso contínuo (geladeira). \\
+        \hline
+        Tecnologia & Pode haver mudanças nos hábitos no que se refere aos equipamentos utilizados, como por exemplo: Troca de ventiladores por ar-condicionado, lâmpadas fluorescentes para de led. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+O potencial de conservação de energia será avaliado em termos de redução do consumo de energia elétrica, redução da demanda de potência e economia financeira, tanto para cada tipo de equipamento quanto para o setor comercial como um todo.
+
+\section{Análise Regional  do Setor Comercial}
+
+A análise do potencial de conservação de energia elétrica será realizada para as cinco grandes regiões do Brasil (Norte, Nordeste, Centro-Oeste, Sudeste e Sul), a fim de identificar as particularidades e oportunidades de cada região.
+
+\section{Validação dos Resultados}
+
+Os resultados obtidos serão validados por meio da comparação com dados de consumo de energia reais do setor comercial, obtidos de fontes como a EPE e o CCEE. Além disso, os resultados serão comparados com estudos semelhantes realizados em outros países, a fim de verificar a consistência e a plausibilidade das estimativas.
+
+  \backmatter
+  \bibliographystyle{coppe-unsrt}
+  \bibliography{refs}
+
+\appendix
+
+\renewcommand{\appendixname}{Anexo}
+\appendix
+
+\end{document}
+

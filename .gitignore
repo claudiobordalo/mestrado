@@ -1,0 +1,19 @@
+# Arquivos temporários do LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.run.xml
+
+# PDFs gerados
+*.pdf
+
+# Diretórios ocultos (VS Code, latexmk, etc.)
+.vscode/
